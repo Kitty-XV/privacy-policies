@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>隐私说明 · QR Snap 1.1.0</title>
+    <style>
+:root {
+  color-scheme: light dark;
+  --bg: #f5f7f5;
+  --surface: #fff;
+  --ink: #20352a;
+  --muted: #65736b;
+  --line: #dde5df;
+  --green: #217348;
+  --soft: #e8f3eb;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+button:hover,
+.button:hover {
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.primary {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.primary:hover {
+  background: #185e39;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #73af87;
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 17px;
+}
+h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--green);
+}
+.muted,
+.preview {
+  color: var(--muted);
+  font-size: 12px;
+}
+.eyebrow {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.panel,
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+}
+.result-card + .result-card {
+  margin-top: 10px;
+}
+.preview {
+  margin: 6px 0 12px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+details {
+  margin-top: 12px;
+}
+summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.toast {
+  position: fixed;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  z-index: 10;
+}
+.toast:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
+.empty {
+  padding: 25px 15px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.empty p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 19px 0 10px;
+}
+.section-title h2 {
+  font-size: 13px;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  padding: 2px 5px;
+  font-size: 12px;
+  min-height: 28px;
+}
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.workspace {
+  max-width: 1000px;
+  margin: 42px auto;
+  padding: 0 24px;
+}
+.intro {
+  margin-bottom: 24px;
+}
+.intro h1 {
+  font-size: 28px;
+}
+.intro p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.guide {
+  max-width: 740px;
+}
+.guide section {
+  margin: 20px 0;
+}
+.guide p {
+  margin: 10px 0;
+}
+.guide li {
+  margin: 9px 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171f1a;
+    --surface: #212c25;
+    --ink: #e4eee7;
+    --muted: #a4b4a9;
+    --line: #3a493f;
+    --green: #80c99b;
+    --soft: #2e4235;
+  }
+  .primary {
+    color: #14281c;
+  }
+  .primary:hover {
+    background: #a1ddb5;
+    color: #14281c;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 700px) {
+  .workspace {
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+}
+
+body { font-size:16px; line-height:1.8; } .guide .panel { padding:24px; }
+</style>
+  </head>
+  <body>
+    <main class="workspace guide">
+      <header class="header">
+        <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAECElEQVR4AdXBMWgaCwCA4d/rLYfheHYRxOHO61CklQwppoVChlpuikK6tK9LJl+nR7ghkySt0xskdApO6VAebxE0k9Ql0KEJZigWbuqpgxzPJYYjcuN7ShOw4WJ7aZp63xfiG1RDV4AckAUUQOHn6gJdoAZUO6V6lylCXEA19HlgC1ji19oD1jql+kc8hPCgGvomsMFsedkp1Tc5J8QE1dB/A3aAHLOpCqx2SvVjTgl8bQfIMbtywA4TbnBKNfRN4A9m3+3Ig1uh4w+f9xgRGFENfR7YIDg2VEOfZ0Tgiy2CZ4sRQTV0BVgieJZUQ1cEIEdw5QQgS3BlRUDBJ1kKk4xpeHHcE0y7jZdkLIEszeHFtC0cd4hPiggo+LByL0NhOY8shbnIzvsqxVqZSYVsntWHOS7iuEOKu2UqzQY+KAI+yFKYwnIeWQozTTwS5bx4JMo0shSmsJxHlsL4IeJDMqYhS2HGDqwW+9YnvFQOG5xX3C1j2m28LGp3SWspZClMMqaxb7X4XiKXtG994vW7t3yv3lGf1+/e4unxc9JaissQCDiBgBMIOJErVMjmScYSjJl2m2KtzJmVexmeLDzizNPtda6CiA+Oe8I0yViCtJbCSzwSJa2l+BbHPcEPER9Mu83O+yrxSJTKYYOrUjlskIwl6A36mHYbP0R8KtbKXMS025wx7TaTeoM+B1YLL72jPvk3r7iMkGro/xFgAgEnEHAiPhWyeeKRKMXdMr2jPpNW7mWIR6KM9QZ9Ks0GZxa1FGktRW/Qp9JsMCl+M0phOU9v0KdYK+OHiA/JWILVhznGTLvN63dvmfRk4RFpLcXYgdWi0mxwJq2l+PPx7xxYLSrNBpNWFjJk7txnrNJsYNptvpeID7I0x2X1Bn0OrBa9QZ9FLcWYaVs47pBJsjSHHyLXpNJsUGk2WNRS/P3iL8aeba+zb7X4ESJX6On2OtdN5JqZtsWz7XXGTNviR4lcM8cdsm+1uCoil7So3YXHz/FSOWzQO+ozKX4zyspCBi+L2l0uS8QH07Zw3CGyFCatpUhrKbwkYwnyb14xqbCcJ3PnPtM47hDTtvBDwAfHHVLcLeO4Q6bpDfqc1xv0mcZxhxR3yzjuED9CqqF3AAUfZClMMqbhxXFPMO02XpKxBLI0hxfTtnDcIT51RaALKPjguEP2rRZ+mXabK9YVgBrBVROAKsFVFTqlehfYI3j2OqV6V+CLNYJnjZEbjBx/+Pxv5MGtELBEMLzslOr/MHKDU8cfPu9FHtyaB24z26qdUv0FpwS+tgpUmV1VYJUJITyohr4JbDBbXnZK9U3OCXEB1dDngS1giV9rD1jrlOof8RDiG1RDV4AckAUUQOHn6gJdoAZUO6V6lyn+B4EaXlk1r0dIAAAAAElFTkSuQmCC" alt="" /><strong>QR Snap</strong></div>
+        <a href="../../index.html">隐私政策中心</a>
+      </header>
+      <div class="intro">
+        <div class="eyebrow">隐私说明 · 更新于 2026 年 12 月 6 日</div>
+        <h1>识别留在你的设备上</h1>
+        <p>QR Snap 不上传二维码图片或解码内容，不记录浏览历史，也不保存扫码历史。</p>
+      </div>
+      <section class="panel">
+        <h2>我们处理哪些内容</h2>
+        <p>
+          自动识别会读取网页中可访问的图片、画布、背景图片及相关元素，用于发现二维码和定位操作标记。解码在浏览器本地完成。
+        </p>
+        <p>
+          手动识别会处理你主动上传、粘贴或拖入的图片。“框选识别”会在你点击后截取当前可见页面；截图可能包含二维码以外的可见内容，选区确定后仅对选定区域执行识别。
+        </p>
+        <p>
+          图片保存在页内面板的内存中，可用“清除”立即释放，关闭面板后释放。截图只在内存中传递，裁切后识别所选区域，不写入浏览器存储。
+        </p>
+      </section>
+      <section class="panel">
+        <h2>偏好设置</h2>
+        <p>
+          全局开关和网站暂停设置保存在当前设备的扩展本地存储中。网站暂停设置包含相应域名，仅用于决定该网站是否自动识别。
+        </p>
+        <p>
+          从旧版本更新时，会读取旧版同步存储中的扫描开关并迁移到本地。新设置不会写入浏览器同步存储。不会上传二维码图片或内容。
+        </p>
+      </section>
+      <section class="panel">
+        <h2>权限的用途</h2>
+        <ul>
+          <li>
+            <strong>网页访问：</strong>在普通 HTTP / HTTPS
+            网页中自动识别二维码，包括可访问的嵌入页面；广域访问权限同时用于支持从网页标记进入后的主动圈选截图。
+          </li>
+          <li>
+            <strong>activeTab：</strong
+            >在工具栏、右键菜单或快捷键调用扩展时获得当前标签页的临时访问权限。
+          </li>
+          <li><strong>scripting：</strong>读取各页面框架中扫描器的运行状态与识别结果。</li>
+          <li><strong>storage：</strong>保存偏好设置，不保存截图。</li>
+          <li><strong>contextMenus：</strong>提供“圈选二维码”右键菜单。</li>
+          <li>
+            <strong>offscreen：</strong>在不可见的本地后台文档中运行解码线程，不打开网页或上传数据。
+          </li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>网络访问与链接</h2>
+        <p>
+          二维码解码不依赖在线服务。为了读取网页图片，扩展可能向图片原地址发起加载请求。主动打开二维码链接、反馈页面或项目仓库时，浏览器会连接相应网站，并遵循该网站的隐私政策。
+        </p>
+        <p>扩展限制可直接打开的协议，但不会对目标网站进行在线安全检测。</p>
+      </section>
+      <section class="panel" id="contact">
+        <h2>联系与清理</h2>
+        <p>
+          清除扩展数据或卸载扩展可移除本地偏好。问题反馈请访问
+          <a href="https://jsj.top/f/fCu0yU" target="_blank" rel="noopener noreferrer">反馈表单</a
+          >，或发送邮件至 <a href="mailto:zhzh02190775@gmail.com">zhzh02190775@gmail.com</a>。
+        </p>
+      </section>
+      <footer class="footer"><span>QR Snap · 本地二维码识别</span><a href="../../index.html">隐私政策中心</a></footer>
+    </main>
+  </body>
+</html>
